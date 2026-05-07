@@ -1,0 +1,2 @@
+class CreakiwiException(Exception):
+    pass
