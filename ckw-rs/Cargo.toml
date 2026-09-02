@@ -1,0 +1,18 @@
+[package]
+name = "ckw-rs"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+crossterm = "0.29.0"
+enigo = "0.6.1"
+image = "0.25.10"
+imageproc = "0.27.0"
+lazy_static = "1.5.0"
+ocrs = "0.13.0"
+pyo3 = { version = "0.29.2", features = ["auto-initialize"] }
+ratatui = "0.30.2"
+rten = "0.26.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_yaml = "0.9.34"
+xcap = "0.9.8"

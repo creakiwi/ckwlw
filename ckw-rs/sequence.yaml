@@ -1,0 +1,3 @@
+sequence:
+  - action: "script"
+    value: "scripts/ck_bot_port.py"
