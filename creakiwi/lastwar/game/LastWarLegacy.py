@@ -77,9 +77,8 @@ class LastWarLegacy:
             pyautogui.moveTo(self._state_mouse.x, self._state_mouse.y)
 
     def inspect_map_dumb(self):
-        x = 7
-        y = 5
-        y = 75
+        x = 163
+        y = 193
         self._game_window.zoom_in_max()
         self._game_window.zoom_out(15)
         self.search_enter_position(str(x), str(y))
@@ -272,14 +271,18 @@ class LastWarLegacy:
             task.shareable = True
             task.timer = 0
 
-        share = self._poi_share(poi)
-        if task.shareable is True and share is not None:
-            self._share_alliance(task, share)
+#        share = self._poi_share(poi)
+#        if task.shareable is True and share is not None:
+#            self._share_alliance(task, share)
 
         if task.shared is True:
             self._game_window.move_and_click(poi.x, poi.y)
 
         if stealable is True:
+            print(f"server: {task.server}")
+            print(f"server: {task.x}")
+            print(f"server: {task.y}")
+            print(f"server: {task.shareable}")
             self._extract_coordinates(task, bookmark)
             self._client.post_task(task)
             self._game_window.esc()
@@ -757,20 +760,27 @@ class LastWarLegacy:
         inspected = []
         for level in levels:
             try:
-                hqs = pyautogui.locateAllOnScreen("assets/hq/hq_"+level+".png", confidence=0.8, grayscale=True)
+                hqs = pyautogui.locateAllOnScreen("assets/hq/hq_"+level+".png", confidence=0.6, grayscale=True)
                 print(f"level {level}:")
                 for hq in hqs:
                     center = pyautogui.center(hq)
                     if self._excluded(center, inspected):
+                        print("excluded")
                         continue
                     self.inspect_headquarter(center, level)
                     inspected.append(center)
             except Exception as e:
-                #print(e)
+                print(e)
                 #print(f" - None")
                 pass
 
+    def _sleep(self, sec: float) -> None:
+        sleepSeconds = 5
+        print(f"slow computer sleeping for {sleepSeconds}")
+        time.sleep(sleepSeconds)
+
     def inspect_headquarter(self, hq, skin: str) -> Optional[HeadQuarter]:
+        self._sleep(5)
         self._game_window.move_and_click(hq.x, hq.y)
         try:
             hq_info = pyautogui.locateOnScreen("assets/hq_info.png", confidence=0.8, minSearchTime=1)
